@@ -27,6 +27,7 @@ PAYLOAD_FILES = (
     "NOTICE.md",
     "LICENSE",
     "02-references/INDEX.md",
+    "02-references/lecture-slide-extensions.md",
     "plugin/openai.yaml",
     "02-references/tooling/host-compatibility.md",
     "02-references/tooling/frontmatter-policy.md",

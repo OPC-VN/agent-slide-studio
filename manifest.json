@@ -16,8 +16,8 @@
     },
     {
       "path": "02-references/INDEX.md",
-      "bytes": 10470,
-      "sha256": "ec8a2c9d7a24fe50d011af5c81b276be9aee7a50c4f8fb54b3ee8d05ce8be02f"
+      "bytes": 10617,
+      "sha256": "63d8413653625ea2c2e8d2bb50c5bffab606f18c26a9e34554f0a76c6ca92e1d"
     },
     {
       "path": "02-references/gallery/README.md",
@@ -1125,6 +1125,11 @@
       "sha256": "d51603f1ddbe72b8b2ba1db30e446a360f03eaa57384d6db9d554355fff73c8a"
     },
     {
+      "path": "02-references/lecture-slide-extensions.md",
+      "bytes": 10229,
+      "sha256": "bd6b196405e661701ab44a816d5e850b391b4c157a621ad979ae12234319e0a0"
+    },
+    {
       "path": "02-references/sources/legacy/README.md",
       "bytes": 431,
       "sha256": "130b2290bf6803a8c30f532dc18a32a91e906eb42c543ec44090dcdb690027c3"
@@ -1316,8 +1321,8 @@
     },
     {
       "path": "NOTICE.md",
-      "bytes": 838,
-      "sha256": "d1f4d25dc87fa067ede82917d823c5d5e1aaa5503b96f0dc58bb3cf4cc9e5a09"
+      "bytes": 1227,
+      "sha256": "edf5f8093eab16f552f5fb14330be00b893a3b6e5f5a8f31c9ead350385339c6"
     },
     {
       "path": "README.md",
@@ -1361,8 +1366,8 @@
     },
     {
       "path": "scripts/build_manifest.py",
-      "bytes": 8013,
-      "sha256": "20e26de89c9b15593c51ceb165f028a90170b28a4e9cc5f40d6fcb05807f5926"
+      "bytes": 8062,
+      "sha256": "2179ef8ab63e41f4f443225132aef1ae28c62b1dd1db2171532e9cc0945382e7"
     },
     {
       "path": "scripts/install.py",

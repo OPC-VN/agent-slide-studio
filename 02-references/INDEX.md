@@ -53,4 +53,5 @@ Mỗi liên kết mã mở đặc tả; `PNG` là preview riêng ở kích thư�
 - Máy đọc: [registry L](layouts/archetypes/registry.json), [registry I](layouts/infographics/registry.json), [groups](layouts/taxonomy/groups.json), [facets](layouts/taxonomy/facets.json).
 - Duyệt toàn thư viện: [gallery HTML](gallery/index.html), [group previews](gallery/groups/).
 - Ảnh mẫu khác: [reference set](images/reference-set/) và [user-infographics registry](images/user-infographics/registry.json).
+- Luật slide bài giảng mở rộng (ngưỡng chữ, vạch có tên, ảnh có ID): [lecture-slide-extensions](lecture-slide-extensions.md).
 - Nguồn lịch sử nằm trong [sources](sources/), không thuộc đường đọc bình thường.
