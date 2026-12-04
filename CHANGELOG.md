@@ -9,6 +9,11 @@ status: active
 
 ## Chưa phát hành
 
+(chưa có mục mới)
+
+## 2.2.6 — 2026-12-04
+
+- Thêm tài liệu tham chiếu `02-references/lecture-slide-extensions.md`: bộ luật thiết kế slide bài giảng mở rộng (ý viết lại từ THU-MAIC/OpenMAIC, MIT; bảng đối chiếu với luật hiện có), kèm ghi công ở `NOTICE.md` (SPR-146 TK13).
 - Dời `CLAUDE.md` ở gốc sang `.claude/CLAUDE.md` (dòng `@../AGENTS.md` + điểm vào Claude Code): `claude plugin validate --strict` đỏ khi plugin có `CLAUDE.md` gốc («not loaded as project context»); `@import` tính đường từ file chứa nó. `host-compatibility.md` và `scripts/validate.py` nêu đúng đường mới.
 - Gỡ gói `05-chatgpt-project/` (instructions, tài liệu hợp nhất và 23 PNG cho ChatGPT Project): không còn dùng; đường dùng chính là `SKILL.md` qua plugin.
 

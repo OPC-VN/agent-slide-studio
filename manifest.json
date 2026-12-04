@@ -1,6 +1,6 @@
 {
   "package": "agent-slide-studio",
-  "version": "2.2.5",
+  "version": "2.2.6",
   "algorithm": "SHA-256",
   "payload_policy": "scripts/build_manifest.py allowlist",
   "files": [
@@ -1306,8 +1306,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4066,
-      "sha256": "6495d9237dc60b98a428b7d1116d4ec980c5e73e4a6c475888370a035e20bd34"
+      "bytes": 4391,
+      "sha256": "8086553f86d6ded52fd7739075cd438b40e93a3073983032cc492407f6035517"
     },
     {
       "path": "INSTALL.md",
@@ -1367,7 +1367,7 @@
     {
       "path": "scripts/build_manifest.py",
       "bytes": 8062,
-      "sha256": "2179ef8ab63e41f4f443225132aef1ae28c62b1dd1db2171532e9cc0945382e7"
+      "sha256": "f4b3edbc4e03fcc20429b9f1bf4ebb39395da160384ba33f70dc30a171196a82"
     },
     {
       "path": "scripts/install.py",
