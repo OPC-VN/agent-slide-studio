@@ -15,7 +15,7 @@ export const DEFAULT_CONFIG = {
   name: 'Tên sản phẩm',
   tagline: 'Một câu nói lợi ích chính cho người đọc.',
   repo: 'https://github.com/OPC-VN/<repo>',
-  site: 'https://ducnguyen.vn/<repo>/',
+  site: 'https://opc-os.one/sites/plugins/agent-slide-studio/',
   logo: 'assets/logo-128.png',
   license: 'MIT',
   year: 2026,
