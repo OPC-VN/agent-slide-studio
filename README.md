@@ -9,6 +9,13 @@ status: active
 
 Knowledge package để lập cấu trúc deck, chọn bố cục và tạo ảnh slide 16:9 bằng ImageGen native của host. `SKILL.md` ở gốc là entrypoint hiện hành duy nhất.
 
+## Bắt đầu trong hệ OpcOS
+
+- **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
+- **Khi cài riêng lẻ — standalone (không có OpcOS):** Bỏ qua phần OpcOS, chỉ đọc và làm theo [INSTALL.md](INSTALL.md) cùng cấu trúc trạm độc lập của chính repo này.
+
+[Hướng dẫn chi tiết](INSTALL.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
+
 ## Dùng bộ hiện hành
 
 1. Bắt đầu tại [SKILL.md](SKILL.md) và đi đúng đường đọc bắt buộc.
