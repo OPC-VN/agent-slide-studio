@@ -11,6 +11,12 @@ status: active
 
 (chưa có mục mới)
 
+## 2.3.0 — 2026-12-16
+
+- SPR-212 thêm Station Contract v2 cho chế độ tích hợp OpcOS và cài riêng. Project, ảnh mẫu, template, bản xuất và trạng thái cấp trạm đi qua các slot khai báo.
+- Gói cài đặt và bản chiếu Antigravity có thêm khai báo trạm và bộ phân giải. Kiểm thử bao phủ hai chế độ, đổi đích trạm, khai báo sai và mã SHA-256 của bộ phân giải.
+- Nếu đã có ảnh mẫu ở `~/.presentation/style-references/`, chép chúng sang thư mục trả về từ `python scripts/station_resolve.py slot style_references` chạy ở gốc repo, giữ nguyên cấu trúc thư mục con như `chatgpt-library/`.
+
 ## 2.2.6 — 2026-12-04
 
 - Thêm tài liệu tham chiếu `02-references/lecture-slide-extensions.md`: bộ luật thiết kế slide bài giảng mở rộng (ý viết lại từ THU-MAIC/OpenMAIC, MIT; bảng đối chiếu với luật hiện có), kèm ghi công ở `NOTICE.md` (SPR-146 TK13).

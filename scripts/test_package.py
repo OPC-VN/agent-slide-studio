@@ -200,6 +200,25 @@ with tempfile.TemporaryDirectory(prefix="agent-slide-studio-test-") as temporary
         and (user_home / "AGENTS.md").read_text(encoding="utf-8") == "KEEP USER\n",
         "All/user cài ba skill package nhưng giữ nguyên governance user.",
     )
+    antigravity = user_home / ".gemini/config/skills/agent-slide-studio"
+    station_files = ("workspace.station.json", "scripts/station_resolve.py")
+    add(
+        "I-STATION",
+        all(
+            (antigravity / relative).is_file()
+            and (antigravity / relative).read_bytes() == (ROOT / relative).read_bytes()
+            for relative in station_files
+        )
+        and {path.name for path in antigravity.iterdir() if path.is_file()} == {
+            "CHANGELOG.md", "INSTALL.md", "LICENSE", "NOTICE.md", "README.md",
+            "SKILL.md", "manifest.json", "workspace.station.json",
+        }
+        and {path.name for path in (antigravity / "scripts").iterdir() if path.is_file()} == {
+            "README.md", "build_manifest.py", "install.py", "requirements-check.txt",
+            "station_resolve.py", "test_gallery.py", "test_package.py", "validate.py",
+        },
+        "Antigravity nhận đúng hai tệp khai trạm và không mở rộng danh sách tệp nguồn.",
+    )
     return_code, _ = run_installer(
         "--host", "codex", "--scope", "project", "--target", ROOT, "--apply"
     )
