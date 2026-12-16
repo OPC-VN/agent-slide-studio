@@ -10,7 +10,7 @@ Yêu cầu Python 3.12 trở lên.
 python -m venv .venv
 # PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-cd agent-presentation-studio
+cd v1
 python -m pip install -e .
 ```
 
@@ -25,19 +25,22 @@ Xem [hướng dẫn sử dụng chi tiết](docs/huong-dan-su-dung.md) để bi�
 
 ## Station và project
 
-Convention của studio là station mặc định `~/.presentation/`. Một station chứa các project dưới `projects/<project-id>/`; dữ liệu cá nhân, profile, asset, output và state nên nằm ở station hoặc project, không đưa vào source public.
-
-CLI hiện chưa tự đọc biến môi trường `PRESENTATION_HOME` và chưa tự suy ra `~/.presentation`. Vì vậy phải truyền station bằng `--home` khi tạo project:
+Mỗi project của trạm là một thư mục trong slot `decks`. Từ thư mục `v1/`, phân giải slot bằng bộ phân giải ở gốc plugin, rồi truyền đường dẫn project vào `--workspace`.
 
 ```bash
-presentation init --home "$HOME/.presentation" --project demo --title "Bộ slide mẫu" --json
+decks=$(python ../scripts/station_resolve.py slot decks --ensure) &&
+  presentation init --workspace "$decks/demo" --title "Bộ slide mẫu" --json
 ```
 
-Trên Windows PowerShell, dùng đường dẫn tương ứng:
+PowerShell:
 
 ```powershell
-presentation init --home "$HOME\.presentation" --project demo --title "Bộ slide mẫu" --json
+$decks = python ../scripts/station_resolve.py slot decks --ensure
+if ($LASTEXITCODE -ne 0) { throw "Không phân giải được slot decks" }
+presentation init --workspace (Join-Path $decks "demo") --title "Bộ slide mẫu" --json
 ```
+
+Project v1 đã tạo với `--home <thư-mục> --project <id>` vẫn dùng được qua đường dẫn workspace hiện có.
 
 Hoặc tạo một workspace độc lập bằng đường dẫn cụ thể:
 
@@ -92,6 +95,8 @@ Các thư mục profile, output, state và dữ liệu người dùng thuộc st
 
 ## Trạng thái phát hành
 
-Luồng [infographic bằng Codex Image](skills/slide-infographic/SKILL.md) được đóng gói tự chứa với [workflow](skills/slide-infographic/workflows/create-slide-infographic.md), [agent contract](skills/slide-infographic/agents/slide-infographic-agent.md), references và [eval](skills/slide-infographic/evals/cases.md). [Style library](skills/slide-infographic/references/style-library/index.md) giữ profile thiết kế đã chắt lọc; ảnh mẫu riêng nằm ngoài Git tại `~/.presentation/style-references/`, còn binary public phải qua [asset policy](skills/slide-infographic/assets/style-examples/POLICY.md). Đây chưa phải backend CLI; ảnh raster và bảng chữ overlay-ready không đồng nghĩa PowerPoint native. HTML reconstruction là Phase 2 planned.
+Luồng [infographic bằng Codex Image](skills/slide-infographic/SKILL.md) được đóng gói tự chứa với [workflow](skills/slide-infographic/workflows/create-slide-infographic.md), [agent contract](skills/slide-infographic/agents/slide-infographic-agent.md), references và [eval](skills/slide-infographic/evals/cases.md). [Style library](skills/slide-infographic/references/style-library/index.md) giữ profile thiết kế đã chắt lọc; ảnh mẫu riêng nằm ngoài Git trong `chatgpt-library/` dưới đường dẫn trả về từ `python ../scripts/station_resolve.py slot style_references`, còn binary public phải qua [asset policy](skills/slide-infographic/assets/style-examples/POLICY.md). Đây chưa phải backend CLI; ảnh raster và bảng chữ overlay-ready không đồng nghĩa PowerPoint native. HTML reconstruction là Phase 2 planned.
+
+Nếu đã có ảnh mẫu ở `~/.presentation/style-references/`, chép chúng sang thư mục trả về từ `python scripts/station_resolve.py slot style_references` chạy ở gốc repo, giữ nguyên cấu trúc thư mục con như `chatgpt-library/`.
 
 Đây là lõi pre-release. Backend/renderer, build/render end-to-end và visual UAT chưa được cung cấp trong bản hiện tại.

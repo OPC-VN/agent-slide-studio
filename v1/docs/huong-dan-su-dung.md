@@ -4,7 +4,7 @@ Tài liệu này mô tả CLI đang có trong source checkout. Đây là lõi pr
 
 ## Cài đặt từ source checkout
 
-Chạy các lệnh sau từ thư mục gốc `agent-presentation-studio`:
+Chạy các lệnh sau từ thư mục `v1/` trong checkout `agent-slide-studio`.
 
 ```powershell
 python -m pip install -e ".[test]"
@@ -36,25 +36,21 @@ Một workspace được khởi tạo có dạng:
 
 Station là thư mục chứa nhiều project:
 
-```text
-<station>/
-└── projects/
-    └── <project-id>/       # một workspace như cây trên
-```
-
-`~/.presentation` là convention station mặc định. CLI hiện chưa tự đọc `PRESENTATION_HOME` và chưa tự fallback đến đường dẫn đó; hãy truyền `--home` rõ ràng.
+Project của trạm nằm dưới đường dẫn trả về từ slot `decks`. Từ thư mục `v1/`, gọi bộ phân giải ở gốc plugin để lấy thư mục chứa project, rồi truyền đường dẫn project cho `--workspace`.
 
 ## Ví dụ 1: station và project
 
 PowerShell:
 
 ```powershell
-$station = Join-Path $HOME ".presentation"
-presentation init --home $station --project demo --title "Bộ slide mẫu" --json
-presentation doctor --workspace (Join-Path $station "projects\demo") --json
+$decks = python ../scripts/station_resolve.py slot decks --ensure
+if ($LASTEXITCODE -ne 0) { throw "Không phân giải được slot decks" }
+$workspace = Join-Path $decks "demo"
+presentation init --workspace $workspace --title "Bộ slide mẫu" --json
+presentation doctor --workspace $workspace --json
 ```
 
-Kết quả `init` có `data.workspace` trỏ tới `<station>/projects/demo`. Dữ liệu project được lưu ở workspace đó; source code vẫn ở checkout.
+Kết quả `init` có `data.workspace` trỏ tới thư mục `demo` trong slot `decks`. Dữ liệu project được lưu ở workspace đó; source code vẫn ở checkout.
 
 ## Ví dụ 2: workspace tùy chọn
 
@@ -128,6 +124,8 @@ Giữ `project.yaml`, `storyboard/`, `assets/`, `builds/`, `exports/`, `.present
 
 ## Giới hạn hiện tại
 
-Nếu dùng Codex host để tạo một ảnh infographic, đọc [skill slide-infographic](../skills/slide-infographic/SKILL.md), [workflow tạo ảnh](../skills/slide-infographic/workflows/create-slide-infographic.md) và [hợp đồng agent](../skills/slide-infographic/agents/slide-infographic-agent.md). Mặc định TEXT_SAFE giữ chữ Việt nguyên văn để đặt lớp chữ sau; DIRECT_TEXT chỉ best-effort với QA từng nhãn; NO_TEXT dành cho hình không chữ. Muốn kế thừa mẫu đã chọn, khóa một profile trong [style library](../skills/slide-infographic/references/style-library/index.md); ảnh ChatGPT riêng đặt dưới `~/.presentation/style-references/` và không đưa vào Git. Gói hướng dẫn này chỉ có Markdown/YAML metadata, không thêm lệnh `presentation` hay runtime. Kết quả ảnh/overlay-ready phải được đo và xem thực; [eval](../skills/slide-infographic/evals/cases.md) ghi riêng các phần chưa chạy.
+Nếu dùng Codex host để tạo một ảnh infographic, đọc [skill slide-infographic](../skills/slide-infographic/SKILL.md), [workflow tạo ảnh](../skills/slide-infographic/workflows/create-slide-infographic.md) và [hợp đồng agent](../skills/slide-infographic/agents/slide-infographic-agent.md). Mặc định TEXT_SAFE giữ chữ Việt nguyên văn để đặt lớp chữ sau; DIRECT_TEXT chỉ best-effort với QA từng nhãn; NO_TEXT dành cho hình không chữ. Muốn kế thừa mẫu đã chọn, khóa một profile trong [style library](../skills/slide-infographic/references/style-library/index.md); ảnh ChatGPT riêng đặt trong `chatgpt-library/` dưới đường dẫn trả về từ `python ../scripts/station_resolve.py slot style_references` và không đưa vào Git. Gói hướng dẫn này chỉ có Markdown/YAML metadata, không thêm lệnh `presentation` hay runtime. Kết quả ảnh/overlay-ready phải được đo và xem thực; [eval](../skills/slide-infographic/evals/cases.md) ghi riêng các phần chưa chạy.
+
+Nếu đã có ảnh mẫu ở `~/.presentation/style-references/`, chép chúng sang thư mục trả về từ `python scripts/station_resolve.py slot style_references` chạy ở gốc repo, giữ nguyên cấu trúc thư mục con như `chatgpt-library/`.
 
 `doctor` chỉ báo capability registry. Khi `backends` hoặc `renderers` rỗng, `build`, `render`, `audit` và `export` có thể trả `CAPABILITY_UNAVAILABLE`; kết quả đó không phải lỗi cài đặt. Chưa có bằng chứng runtime cho PPTX/HTML/reveal, speaker notes, overflow, editability hoặc visual UAT.

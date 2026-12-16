@@ -1,6 +1,6 @@
 {
   "package": "agent-slide-studio",
-  "version": "2.2.6",
+  "version": "2.3.0",
   "algorithm": "SHA-256",
   "payload_policy": "scripts/build_manifest.py allowlist",
   "files": [
@@ -1306,13 +1306,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4391,
-      "sha256": "8086553f86d6ded52fd7739075cd438b40e93a3073983032cc492407f6035517"
+      "bytes": 5087,
+      "sha256": "0b5ddaf17f7b018f4219f13e922d2323bd9270a01ff6b0e56fc6a29cd506ef81"
     },
     {
       "path": "INSTALL.md",
-      "bytes": 5184,
-      "sha256": "d2f9d9a577d1bd9b2157597ea15340625f4c8ec17ef3dbd513a8f56baee34467"
+      "bytes": 6144,
+      "sha256": "fadf96df9af910d119abfec182a2b83675b91c0ce99b8397955c716715577523"
     },
     {
       "path": "LICENSE",
@@ -1326,13 +1326,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4101,
-      "sha256": "3fda81eaac7117845a32627dc3cb2988cacb9e8012e64a1d56e168949ddea09a"
+      "bytes": 4172,
+      "sha256": "a0d6e842038401e3a72dce29e33e66bd3b895d2d6271e4d71fce2475194005a9"
     },
     {
       "path": "SKILL.md",
-      "bytes": 3511,
-      "sha256": "707bfd3631501d6e1d87c93f8f06b41c471c23ad7412926661491c923ba7353e"
+      "bytes": 4627,
+      "sha256": "e34ee25328545025f12983085e132908ea2ce3ea3ab9d253c4c06ca8f3933563"
     },
     {
       "path": "plugin/README.md",
@@ -1366,8 +1366,8 @@
     },
     {
       "path": "scripts/build_manifest.py",
-      "bytes": 8062,
-      "sha256": "f4b3edbc4e03fcc20429b9f1bf4ebb39395da160384ba33f70dc30a171196a82"
+      "bytes": 8126,
+      "sha256": "9b3f61c3fc4dbebce65560272db5b5ca2e1912ef758c3dd1d62d0f2388d8d452"
     },
     {
       "path": "scripts/install.py",
@@ -1380,19 +1380,29 @@
       "sha256": "b4603b9468ade4d639d2c6f73b89d50e1fa5d227c73ab15be0382cca478513e6"
     },
     {
+      "path": "scripts/station_resolve.py",
+      "bytes": 15105,
+      "sha256": "edaa388e7debc5f1cc78cc7bf3f28b84e46032aefb71f1abaf7e471dd5c200fe"
+    },
+    {
       "path": "scripts/test_gallery.py",
       "bytes": 4473,
       "sha256": "227bde5e5ddb7cde261e5364e3dacf532b95eba0f0b27357d7e6b4038f9d264b"
     },
     {
       "path": "scripts/test_package.py",
-      "bytes": 20855,
-      "sha256": "4ba5759e11c084477822e8db0388aa96ffab9d737ca00c50e8530f3173404222"
+      "bytes": 21865,
+      "sha256": "08217ec66cdc4f9c235212fb1988e3fd9c267a714c88c951403f1364f92cea64"
     },
     {
       "path": "scripts/validate.py",
       "bytes": 24585,
       "sha256": "e04eef1f6b3ee028cb175543bf9a1bb2320a0bd80b922b8f2fb9861adf89dfa0"
+    },
+    {
+      "path": "workspace.station.json",
+      "bytes": 453,
+      "sha256": "3e0992e52d9ab82f5b48e89e20eefed945789b42fb164ea1a6e605d5fbe8cd6b"
     }
   ]
 }

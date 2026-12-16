@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 PACKAGE_NAME = "agent-slide-studio"
-PACKAGE_VERSION = "2.2.6"
+PACKAGE_VERSION = "2.3.0"
 INTEGRITY_FILES = ("manifest.json",)
 
 # This allowlist is the package contract. Repository governance, plans, v1,
@@ -22,6 +22,7 @@ INTEGRITY_FILES = ("manifest.json",)
 PAYLOAD_FILES = (
     "README.md",
     "SKILL.md",
+    "workspace.station.json",
     "INSTALL.md",
     "CHANGELOG.md",
     "NOTICE.md",
@@ -33,6 +34,7 @@ PAYLOAD_FILES = (
     "02-references/tooling/frontmatter-policy.md",
     "scripts/README.md",
     "scripts/install.py",
+    "scripts/station_resolve.py",
     "scripts/validate.py",
     "scripts/test_package.py",
     "scripts/build_manifest.py",

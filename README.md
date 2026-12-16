@@ -11,8 +11,8 @@ Knowledge package để lập cấu trúc deck, chọn bố cục và tạo ản
 
 ## Bắt đầu trong hệ OpcOS
 
-- **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
-- **Khi cài riêng lẻ — standalone (không có OpcOS):** Bỏ qua phần OpcOS, chỉ đọc và làm theo [INSTALL.md](INSTALL.md) cùng cấu trúc trạm độc lập của chính repo này.
+- **Khi cài tích hợp trong OpcOS:** Lấy đường dẫn dữ liệu bằng `python "<gốc-plugin>/scripts/station_resolve.py" slot <tên_slot>`. Bộ phân giải dùng bản đồ trạm OpcOS và khai báo của plugin.
+- **Khi cài riêng lẻ — standalone (không có OpcOS):** Dùng cùng lệnh từ checkout để phân giải trạm `<repo>/workspaces/`. Với bản sao cài riêng, đặt `WS_AGENT_SLIDE_STUDIO` tới một đường dẫn tuyệt đối theo [INSTALL.md](INSTALL.md).
 
 [Hướng dẫn chi tiết](INSTALL.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
 

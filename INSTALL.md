@@ -41,6 +41,14 @@ Trên máy có OpcOS, **không** chạy installer user-scope cho Claude hay Code
 
 Repo giữ dòng LF qua `.gitattributes`, vì `manifest.json` băm byte đã commit. Checkout CRLF (ví dụ do `core.autocrlf=true`) làm installer báo `Hash payload sai`.
 
+### Phân giải dữ liệu trạm
+
+Từ gốc plugin, lấy đường dẫn bằng `python scripts/station_resolve.py slot <tên_slot>`. Với bản tích hợp, bộ phân giải dùng bản đồ OpcOS. Với checkout cài riêng, trạm mặc định ở `<repo>/workspaces/`. Bản sao cài riêng cần `WS_AGENT_SLIDE_STUDIO` trỏ đến một thư mục tuyệt đối do bạn chọn.
+
+Ví dụ, chạy `python scripts/station_resolve.py slot decks --ensure` để tạo thư mục project khi cần. Để đọc ảnh mẫu ChatGPT, phân giải `slot style_references` rồi mở thư mục `chatgpt-library/` bên trong kết quả.
+
+Nếu đã có ảnh mẫu ở `~/.presentation/style-references/`, chép chúng sang thư mục trả về từ `python scripts/station_resolve.py slot style_references` chạy ở gốc repo, giữ nguyên cấu trúc thư mục con như `chatgpt-library/`.
+
 ## 3. Explicit payload và xác minh destination
 
 Installer dùng allowlist trong `scripts/build_manifest.py`, không copy cả repository. Gói cài loại `v1/`, `.git/`, `.superpowers/`, `docs/plans/`, nguồn superseded, cache/output/temp và governance repository. Python renderer nguồn cũng không được cài.
@@ -59,6 +67,7 @@ Muốn hoàn tác: đóng phiên đang dùng skill, kiểm tra backup phù hợp
 python scripts/build_manifest.py .
 python scripts/validate.py . --require-manifest
 python scripts/test_package.py
+python -m pytest scripts/test_station_contract.py
 ```
 
 `test_package.py` tự tạo project/home tạm, chạy dry-run và apply, xác minh installed package rồi xóa vùng tạm. Không cần và không được thử apply vào project/home thật chỉ để test.
