@@ -1,6 +1,6 @@
 {
   "package": "agent-slide-studio",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "algorithm": "SHA-256",
   "payload_policy": "scripts/build_manifest.py allowlist",
   "files": [
@@ -1306,8 +1306,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5087,
-      "sha256": "0b5ddaf17f7b018f4219f13e922d2323bd9270a01ff6b0e56fc6a29cd506ef81"
+      "bytes": 5389,
+      "sha256": "6b211a10ab405e58e8d3e5e23ef2d4db8ba499a7f45272fd183855ba255e5ce6"
     },
     {
       "path": "INSTALL.md",
@@ -1367,7 +1367,7 @@
     {
       "path": "scripts/build_manifest.py",
       "bytes": 8126,
-      "sha256": "9b3f61c3fc4dbebce65560272db5b5ca2e1912ef758c3dd1d62d0f2388d8d452"
+      "sha256": "6e3ea11dacb02765366410865f6bb04eb7a3f4c6706ecde437c502ddc34ebe61"
     },
     {
       "path": "scripts/install.py",
@@ -1381,8 +1381,8 @@
     },
     {
       "path": "scripts/station_resolve.py",
-      "bytes": 15105,
-      "sha256": "edaa388e7debc5f1cc78cc7bf3f28b84e46032aefb71f1abaf7e471dd5c200fe"
+      "bytes": 20121,
+      "sha256": "10c4f71358dcaaba2dc142847fbcf86d085f7771c98a69d5d7689aa3ff6ff91d"
     },
     {
       "path": "scripts/test_gallery.py",
