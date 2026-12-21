@@ -11,6 +11,10 @@ status: active
 
 (chưa có mục mới)
 
+## 2.3.1 — 2026-12-21
+
+- Đồng bộ khuôn `scripts/station_resolve.py` từ create-repo (OpcOS SPR-232): `--help` không vỡ khi console không UTF-8; `studio.local.json#station` nhận đường tương đối (giải theo gốc repo) và `~`; API trong tiến trình có `ignore_station_env`.
+
 ## 2.3.0 — 2026-12-16
 
 - SPR-212 thêm Station Contract v2 cho chế độ tích hợp OpcOS và cài riêng. Project, ảnh mẫu, template, bản xuất và trạng thái cấp trạm đi qua các slot khai báo.
