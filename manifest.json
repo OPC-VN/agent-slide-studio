@@ -1326,8 +1326,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4172,
-      "sha256": "a0d6e842038401e3a72dce29e33e66bd3b895d2d6271e4d71fce2475194005a9"
+      "bytes": 3598,
+      "sha256": "e85da74ede3c19c34c54e6029ea7fa9193ea27915d8856dd7e1967dc0e100524"
+    },
+    {
+      "path": "README.vi.md",
+      "bytes": 4232,
+      "sha256": "d1d3104b91deb4c9b017759cced3d6f5994f7cde3921eb07a4534a84a849894f"
     },
     {
       "path": "SKILL.md",
@@ -1366,8 +1371,8 @@
     },
     {
       "path": "scripts/build_manifest.py",
-      "bytes": 8126,
-      "sha256": "6e3ea11dacb02765366410865f6bb04eb7a3f4c6706ecde437c502ddc34ebe61"
+      "bytes": 8146,
+      "sha256": "8bbc24101878008b9a793ebe9bf6b209ab7ee6f3e2a5f532fbcd4cd42ba7a41e"
     },
     {
       "path": "scripts/install.py",
@@ -1391,8 +1396,8 @@
     },
     {
       "path": "scripts/test_package.py",
-      "bytes": 21865,
-      "sha256": "08217ec66cdc4f9c235212fb1988e3fd9c267a714c88c951403f1364f92cea64"
+      "bytes": 21881,
+      "sha256": "78e7e2edd8b4eb67fbb80cb37daec8cd29c02c5e543b7c46b760cf7a68416c11"
     },
     {
       "path": "scripts/validate.py",

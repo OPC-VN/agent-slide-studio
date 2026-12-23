@@ -21,6 +21,7 @@ INTEGRITY_FILES = ("manifest.json",)
 # because they happen to exist beside the skill.
 PAYLOAD_FILES = (
     "README.md",
+    "README.vi.md",
     "SKILL.md",
     "workspace.station.json",
     "INSTALL.md",

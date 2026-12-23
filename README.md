@@ -1,62 +1,58 @@
 ---
 title: "agent-slide-studio"
-description: "Tài liệu agent-slide-studio trong agent-slide-studio."
+description: "Repository overview of agent-slide-studio."
 document_type: repository-overview
 status: active
 ---
 
 # agent-slide-studio
 
-Knowledge package để lập cấu trúc deck, chọn bố cục và tạo ảnh slide 16:9 bằng ImageGen native của host. `SKILL.md` ở gốc là entrypoint hiện hành duy nhất.
+**[Tiếng Việt](README.vi.md) · [English](README.md)**
 
-## Bắt đầu trong hệ OpcOS
+A knowledge package for planning a deck, choosing layouts and creating 16:9 slide images with the host's native image generation. The root `SKILL.md` is the only current entry point.
 
-- **Khi cài tích hợp trong OpcOS:** Lấy đường dẫn dữ liệu bằng `python "<gốc-plugin>/scripts/station_resolve.py" slot <tên_slot>`. Bộ phân giải dùng bản đồ trạm OpcOS và khai báo của plugin.
-- **Khi cài riêng lẻ — standalone (không có OpcOS):** Dùng cùng lệnh từ checkout để phân giải trạm `<repo>/workspaces/`. Với bản sao cài riêng, đặt `WS_AGENT_SLIDE_STUDIO` tới một đường dẫn tuyệt đối theo [INSTALL.md](INSTALL.md).
+## Get started in the OpcOS ecosystem
 
-[Hướng dẫn chi tiết](INSTALL.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
+- **Integrated in OpcOS:** get data paths with `python "<plugin root>/scripts/station_resolve.py" slot <slot>`. The resolver uses the OpcOS station map and the plugin declaration.
+- **Standalone (without OpcOS):** the same command from a checkout resolves the `<repo>/workspaces/` station. For a separately installed copy, set `WS_AGENT_SLIDE_STUDIO` to an absolute path as in [INSTALL.md](INSTALL.md).
 
-## Dùng bộ hiện hành
+[User guide](INSTALL.md) · [Explore OpcOS](https://opc-os.one/)
 
-1. Bắt đầu tại [SKILL.md](SKILL.md) và đi đúng đường đọc bắt buộc.
-2. Map toàn bộ deck trước khi sinh ảnh; mỗi slide phải có ID, nguồn, exact visible text, topology và mã L/I.
-3. Chọn bố cục trong [reference index](02-references/INDEX.md), rồi mở đặc tả, preview và ảnh mẫu thật được dẫn tới.
-4. Khóa brand, font appearance, style và nội dung. Nếu còn thiếu, hỏi người dùng một lượt gọn trừ khi họ đã cho phép tự chọn.
-5. Dùng prompt bảy phần và integration trong [plugin](plugin/README.md): [Codex](plugin/codex.md), [Claude](plugin/claude.md) hoặc [Antigravity](plugin/antigravity.md).
-6. Mở ảnh thật ở kích thước đầy đủ, sửa lỗi bằng ImageGen edit/regenerate và QA lại toàn ảnh trước khi bàn giao.
+## Use the current set
 
-Image generation chỉ dùng capability native mà host hiện tại thực sự cung cấp. Thiếu capability thì trả `CAPABILITY_UNAVAILABLE` và bàn giao prompt/content lock; không chuyển sang Python, HTML, SVG, browser screenshot hoặc renderer khác.
+1. Start at [SKILL.md](SKILL.md) and follow the required reading path.
+2. Map the whole deck before generating images; each slide needs an ID, source, exact visible text, topology and L/I code.
+3. Pick a layout in the [reference index](02-references/INDEX.md), then open its specification, preview and sample image.
+4. Lock brand, font appearance, style and content. If something is missing, ask the user once unless they allowed you to choose.
+5. Use the seven-part prompt and the integration in [plugin](plugin/README.md): [Codex](plugin/codex.md), [Claude](plugin/claude.md) or [Antigravity](plugin/antigravity.md).
+6. Open the real image at full size, fix faults by image editing or regeneration and check the whole image again before handover.
 
-## Cấu trúc hiện hành
+Images are generated only with a capability the current host actually provides. Without it, return `CAPABILITY_UNAVAILABLE` and hand over the prompt and content lock; do not switch to Python, HTML, SVG, browser screenshots or another renderer.
+
+## Current layout
 
 ```text
-SKILL.md                    entrypoint/router duy nhất
-01-design/                  nguyên tắc và hệ thiết kế
-02-references/INDEX.md      chỉ mục L01-L48, I01-I12, preview và ảnh mẫu
-03-workflow/                bốn bước từ đọc nguồn đến QA/handoff
-04-templates/               deck plan, slide prompt, review/handoff
-plugin/                     tích hợp Codex, Claude và Antigravity
-scripts/                    công cụ hỗ trợ tùy chọn
+SKILL.md                    only entry point and router
+01-design/                  design principles and system
+02-references/INDEX.md      index of L01-L48, I01-I12, previews and samples
+03-workflow/                four steps from reading sources to QA and handoff
+04-templates/               deck plan, slide prompt, review and handoff
+plugin/                     Codex, Claude and Antigravity integration
+scripts/                    optional helper tools
 ```
 
-Nội dung lịch sử dưới `02-references/sources/` chỉ để đối chiếu, không thuộc đường đọc active.
+Historical content under `02-references/sources/` is for comparison only and is not on the active reading path. `v1/` keeps the old version for traceability: do not edit, move, install or use it as an entry point. The current root wins where they differ.
 
-## `v1/` là snapshot bất biến
+## Python is only a helper
 
-`v1/` giữ bản cũ để truy nguyên. Không sửa, di chuyển, cài hoặc dùng `v1/` như entrypoint. Root hiện tại luôn thắng khi nội dung lịch sử khác với workflow hiện hành.
+No Python is needed to read the skill or create images through the host. The scripts check links, hashes and packaging, validate, optionally install and maintain the gallery when explicitly called. They are not the image backend and must not be used as a fallback renderer. See [scripts/README.md](scripts/README.md) and [INSTALL.md](INSTALL.md).
 
-## Python chỉ là công cụ hỗ trợ
+## Honest limits
 
-Không cần Python để đọc skill hoặc tạo ảnh qua host. Các script chỉ phục vụ kiểm link/hash/package, validate, cài đặt tùy chọn và bảo trì gallery khi được gọi rõ. Chúng không phải backend tạo slide và không được dùng làm fallback renderer. Xem [scripts/README.md](scripts/README.md) và [INSTALL.md](INSTALL.md) khi cần các thao tác hỗ trợ này.
+Generated images are raster. They prove nothing about font family, point size or real editability. A slide passes only when the image of the right revision has been opened in full and compared with the content lock, topology, safe margins and style lock.
 
-## Giới hạn trung thực
+## Licence
 
-Ảnh ImageGen là raster. Nó không chứng minh font family, point size hoặc editability thật. Một slide chỉ được đánh dấu đạt khi ảnh đúng revision đã được mở đầy đủ và đối chiếu với content lock, topology, safe margins và style lock.
+MIT, see [LICENSE](LICENSE). Third-party content and redistribution limits: [NOTICE.md](NOTICE.md).
 
-## Giấy phép
-
-MIT — xem [LICENSE](LICENSE). Nội dung bên thứ ba và giới hạn phân phối lại: [NOTICE.md](NOTICE.md).
-
-## 🤝 ACD Ecosystem Integration
-
-Khai báo vai của repo trong hệ thống nhiều repo ACD (Role, Upstream, Downstream, Bundles, Handoff) tại `ECOSYSTEM.md` ở gốc repo (tệp quản trị của repo, không thuộc gói cài).
+The repository's role in the multi-repository system is declared in `ECOSYSTEM.md` at the root (a governance file, not part of the install package).

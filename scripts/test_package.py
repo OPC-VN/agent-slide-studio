@@ -211,7 +211,7 @@ with tempfile.TemporaryDirectory(prefix="agent-slide-studio-test-") as temporary
         )
         and {path.name for path in antigravity.iterdir() if path.is_file()} == {
             "CHANGELOG.md", "INSTALL.md", "LICENSE", "NOTICE.md", "README.md",
-            "SKILL.md", "manifest.json", "workspace.station.json",
+            "README.vi.md", "SKILL.md", "manifest.json", "workspace.station.json",
         }
         and {path.name for path in (antigravity / "scripts").iterdir() if path.is_file()} == {
             "README.md", "build_manifest.py", "install.py", "requirements-check.txt",
