@@ -1356,8 +1356,8 @@
     },
     {
       "path": "scripts/install.py",
-      "bytes": 13001,
-      "sha256": "3d55e299f71e87682a57fcb2328e3ca0659d9b649b3fad2deff10ea1f8a797fd"
+      "bytes": 13731,
+      "sha256": "c1f50d23a119959b88345f30740ec7986aab9330600e46e159a9b69f5085ba33"
     },
     {
       "path": "scripts/requirements-check.txt",

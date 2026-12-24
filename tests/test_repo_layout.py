@@ -73,7 +73,7 @@ def test_rule_file_check_rejects_bad_layout(tmp_path):
 
 
 def test_root_documents_have_no_broken_links():
-    names = RULE_FILES + ("README.md", "README.vi.md", "INSTALL.md", "NOTICE.md", "docs/README.md")
+    names = RULE_FILES + ("README.md", "README.vi.md", "INSTALL.md", "CHANGELOG.md", "NOTICE.md", "docs/README.md")
     assert [item for name in names for item in broken_links(ROOT / name)] == []
 
 
@@ -139,3 +139,36 @@ def test_old_gallery_address_redirects_to_new_gallery():
     target = "../../skills/agent-slide-studio/02-references/gallery/index.html"
     assert f"url={target}" in page.read_text(encoding="utf-8")
     assert (page.parent / target).is_file()
+
+
+@pytest.mark.parametrize("name", ("README.md", "README.vi.md", "INSTALL.md", "CHANGELOG.md"))
+def test_root_documents_have_no_bom(name):
+    assert not (ROOT / name).read_bytes().startswith(b"\xef\xbb\xbf")
+
+
+def plan_install(package: Path, *args: object) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(package / "scripts/install.py"), "--host", "claude", *map(str, args)],
+        env=clean_env(), capture_output=True, text=True, encoding="utf-8",
+    )
+
+
+@pytest.mark.parametrize("args", (
+    ("--scope", "project", "--target", ROOT),
+    ("--scope", "project", "--target", ROOT / "docs"),
+    ("--scope", "user", "--home", ROOT),
+), ids=("root", "subfolder", "user-home"))
+def test_installer_rejects_destination_inside_source_repository(args):
+    # Không có --apply: lỗi thì cũng không ghi gì vào repo.
+    result = plan_install(PACKAGE, *args)
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert "repo nguồn" in result.stderr
+
+
+def test_installer_accepts_destination_outside_source_repository(tmp_path):
+    first = plan_install(PACKAGE, "--scope", "project", "--target", tmp_path / "one", "--apply")
+    assert first.returncode == 0, first.stdout + first.stderr
+    installed = tmp_path / "one/.claude/skills/agent-slide-studio"
+    # Gói cài độc lập không có repo bao quanh: cài tiếp vào cạnh nó vẫn được.
+    second = plan_install(installed, "--scope", "project", "--target", tmp_path / "one/two", "--apply")
+    assert second.returncode == 0, second.stdout + second.stderr
