@@ -18,18 +18,18 @@ status: active
 - `test_gallery.py`: **maintenance-only, chỉ chạy khi được yêu cầu rõ**. Nếu thiếu Playwright/browser, script trả `SKIP` và không tự cài dependency.
 
 ```bash
-python scripts/build_manifest.py .
-python scripts/validate.py . --require-manifest
-python scripts/test_package.py
-python scripts/test_gallery.py .
+python skills/agent-slide-studio/scripts/build_manifest.py
+python skills/agent-slide-studio/scripts/validate.py --require-manifest
+python skills/agent-slide-studio/scripts/test_package.py
+python skills/agent-slide-studio/scripts/test_gallery.py
 ```
 
 Không tự chạy `pip`. Phụ thuộc kiểm định được liệt kê trong `requirements-check.txt`.
 
 ## Ranh giới payload
 
-Allowlist canonical nằm trong `build_manifest.py`. Bản cài không chứa `.git/`, `v1/`, `slide-design/`, `.superpowers/`, `docs/plans/`, cache/output/temp, governance root, `02-references/sources/superseded-v2/` hoặc script renderer nguồn. Hai collection `sources/originals/` và `sources/legacy/` được giữ vì `02-references/INDEX.md` trỏ rõ tới nguồn đối chiếu; validator loại chúng khỏi active scans.
+Allowlist canonical nằm trong `build_manifest.py`. Bản cài không chứa `.git/`, `v1/`, `slide-design/`, `.superpowers/`, `docs/plans/`, cache/output/temp, governance root, `02-references/sources/superseded-v2/` (ở gốc repo) hoặc script renderer nguồn. Hai collection `sources/originals/` và `sources/legacy/` được giữ vì `02-references/INDEX.md` trỏ rõ tới nguồn đối chiếu; validator loại chúng khỏi active scans.
 
 ## Bảo trì gallery trong source repo
 
-`render_previews.py` và `render_classified.py` là công cụ nguồn cũ để bảo trì asset, **không nằm trong installed payload và chỉ chạy khi có yêu cầu bảo trì gallery riêng**. Output hiện hành ở `02-references/gallery/`. Không dùng hai script này để tạo slide bàn giao hoặc thay ImageGen.
+`scripts/render_previews.py` và `scripts/render_classified.py` ở gốc repo là công cụ nguồn cũ để bảo trì asset, **không nằm trong installed payload và chỉ chạy khi có yêu cầu bảo trì gallery riêng**. Output hiện hành ở `skills/agent-slide-studio/02-references/gallery/`. Không dùng hai script này để tạo slide bàn giao hoặc thay ImageGen.

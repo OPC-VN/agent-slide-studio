@@ -1,6 +1,6 @@
 {
   "package": "agent-slide-studio",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "algorithm": "SHA-256",
   "payload_policy": "scripts/build_manifest.py allowlist",
   "files": [
@@ -1256,13 +1256,13 @@
     },
     {
       "path": "02-references/sources/originals/README.md",
-      "bytes": 355,
-      "sha256": "020ce7afe94611b8d59904fa5c5d3cc0e688b632640d65f8faf749d7792bccc3"
+      "bytes": 389,
+      "sha256": "dda5222e1802921ab2ef657c4170439f333f953a80ada32bbc0a3f9d81db4804"
     },
     {
       "path": "02-references/tooling/frontmatter-policy.md",
-      "bytes": 1595,
-      "sha256": "6789a01b0727dca23552ae92d128abf9e753d5a5a725ed29e4ddf951c1b0276c"
+      "bytes": 1650,
+      "sha256": "fa52192ab54f42b93fe3d1988314930e5ac9b87e7bd26abd4e5ff45ed046d070"
     },
     {
       "path": "02-references/tooling/host-compatibility.md",
@@ -1305,16 +1305,6 @@
       "sha256": "dbbdf23e2d5950fc7a4e6d6785fce41e2419196c853bbf4794699e0b3fbdcec9"
     },
     {
-      "path": "CHANGELOG.md",
-      "bytes": 5389,
-      "sha256": "6b211a10ab405e58e8d3e5e23ef2d4db8ba499a7f45272fd183855ba255e5ce6"
-    },
-    {
-      "path": "INSTALL.md",
-      "bytes": 6144,
-      "sha256": "fadf96df9af910d119abfec182a2b83675b91c0ce99b8397955c716715577523"
-    },
-    {
       "path": "LICENSE",
       "bytes": 1078,
       "sha256": "d1ed9cb4e9c0979d5a723aff96286703c7545f9c378f48b4cc0afe19e00eb4fa"
@@ -1325,24 +1315,14 @@
       "sha256": "edf5f8093eab16f552f5fb14330be00b893a3b6e5f5a8f31c9ead350385339c6"
     },
     {
-      "path": "README.md",
-      "bytes": 3598,
-      "sha256": "e85da74ede3c19c34c54e6029ea7fa9193ea27915d8856dd7e1967dc0e100524"
-    },
-    {
-      "path": "README.vi.md",
-      "bytes": 4232,
-      "sha256": "d1d3104b91deb4c9b017759cced3d6f5994f7cde3921eb07a4534a84a849894f"
-    },
-    {
       "path": "SKILL.md",
-      "bytes": 4627,
-      "sha256": "e34ee25328545025f12983085e132908ea2ce3ea3ab9d253c4c06ca8f3933563"
+      "bytes": 4779,
+      "sha256": "9a1e8aacb49543969ead56675f9d4804b29b156bbb6baae18e5ea05cc4840479"
     },
     {
       "path": "plugin/README.md",
-      "bytes": 1609,
-      "sha256": "73d5c02d2c788f6c1947d1ec877b7c4a2078e32bf842a5ee728e52b15edfd362"
+      "bytes": 1776,
+      "sha256": "c2924a72f36a738332a911ae4f2bc09e369341349d5f9243a4eb1aadd0e057be"
     },
     {
       "path": "plugin/antigravity.md",
@@ -1366,13 +1346,13 @@
     },
     {
       "path": "scripts/README.md",
-      "bytes": 2453,
-      "sha256": "f869a8ba6a2d62fb160c57624e58bfab497405c05ffff61cf8446e970425fdda"
+      "bytes": 2625,
+      "sha256": "7f58e9640b6e4d027579cf568bb600fdf0d14123f60ea02a818c957e9749066f"
     },
     {
       "path": "scripts/build_manifest.py",
-      "bytes": 8146,
-      "sha256": "8bbc24101878008b9a793ebe9bf6b209ab7ee6f3e2a5f532fbcd4cd42ba7a41e"
+      "bytes": 8071,
+      "sha256": "111ac8de6c457da7d64055eb237d9d3888b5a063cb509e6c90dc5bea0152b25b"
     },
     {
       "path": "scripts/install.py",
@@ -1396,13 +1376,13 @@
     },
     {
       "path": "scripts/test_package.py",
-      "bytes": 21881,
-      "sha256": "78e7e2edd8b4eb67fbb80cb37daec8cd29c02c5e543b7c46b760cf7a68416c11"
+      "bytes": 21817,
+      "sha256": "7fd4f1a12b668a57c173519a0633157a892f936f2539e4dfc52c0e961455a0d4"
     },
     {
       "path": "scripts/validate.py",
-      "bytes": 24585,
-      "sha256": "e04eef1f6b3ee028cb175543bf9a1bb2320a0bd80b922b8f2fb9861adf89dfa0"
+      "bytes": 23806,
+      "sha256": "563736ad809387fd9b56c945f0e888be2b136e8cdb7751194bf48dbb17a751c4"
     },
     {
       "path": "workspace.station.json",

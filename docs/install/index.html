@@ -60,10 +60,10 @@ cd agent-slide-studio</code></pre></div></div></div></div>
   <div class="step"><div class="num">2</div><div class="body"><h3>Xem kế hoạch rồi cài</h3><p>Lệnh không có <code>--apply</code> chỉ in kế hoạch; thêm <code>--apply</code> mới ghi.</p>
     <div class="code-card"><div class="code-top"><span class="fn">Terminal</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button></div>
     <div class="code-scroll"><pre><code><span class="cm"># cài vào một dự án, cho một agent</span>
-python scripts/install.py --host codex --scope project --target "D:/Projects/du-an"
-python scripts/install.py --host codex --scope project --target "D:/Projects/du-an" --apply
+python skills/agent-slide-studio/scripts/install.py --host codex --scope project --target "D:/Projects/du-an"
+python skills/agent-slide-studio/scripts/install.py --host codex --scope project --target "D:/Projects/du-an" --apply
 <span class="cm"># hoặc cài cho cả ba agent ở mức cá nhân</span>
-python scripts/install.py --host all --scope user --apply</code></pre></div></div></div></div>
+python skills/agent-slide-studio/scripts/install.py --host all --scope user --apply</code></pre></div></div></div></div>
   <p class="note warn"><b>Lưu ý:</b> đã cài plugin Claude Code thì đừng cài thêm bản installer cho Claude ở mức cá nhân, nếu không skill sẽ hiện hai lần.</p>
 </div></section>
 <section><div class="wrap">
@@ -77,8 +77,8 @@ python scripts/install.py --host all --scope user --apply</code></pre></div></di
 <section><div class="wrap">
   <div class="sec-head"><h2>Kiểm sau khi cài</h2><p>Kiểm gói trong thư mục tạm, không đụng dự án thật.</p></div>
   <div class="code-card"><div class="code-top"><span class="fn">Terminal</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button></div>
-    <div class="code-scroll"><pre><code>python scripts/validate.py . --require-manifest
-python scripts/test_package.py</code></pre></div></div>
+    <div class="code-scroll"><pre><code>python skills/agent-slide-studio/scripts/validate.py --require-manifest
+python skills/agent-slide-studio/scripts/test_package.py</code></pre></div></div>
   <p class="note ok"><b>Đúng khi:</b> <code>validate.py</code> báo <code>"errors": []</code>, và trong agent gõ cách gọi ở bảng trên thì skill hiện ra.</p>
 </div></section>
 <section><div class="wrap">
@@ -86,7 +86,7 @@ python scripts/test_package.py</code></pre></div></div>
   <div class="step"><div class="num">↑</div><div class="body"><h3>Nâng cấp</h3><p>Plugin: chạy lại lệnh cài. Installer: kéo bản mới rồi cài đè, bản cũ được sao lưu.</p>
     <div class="code-card"><div class="code-top"><span class="fn">Terminal</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button></div>
     <div class="code-scroll"><pre><code>git pull
-python scripts/install.py --host all --scope user --overwrite --apply</code></pre></div></div></div></div>
+python skills/agent-slide-studio/scripts/install.py --host all --scope user --overwrite --apply</code></pre></div></div></div></div>
   <div class="step"><div class="num">×</div><div class="body"><h3>Gỡ</h3><p>Plugin gỡ bằng lệnh dưới; bản installer gỡ bằng cách xoá thư mục skill ở bảng trên.</p>
     <div class="code-card"><div class="code-top"><span class="fn">Terminal</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button></div>
     <div class="code-scroll"><pre><code>claude plugin uninstall agent-slide-studio@agent-slide-studio
@@ -121,7 +121,7 @@ claude plugin marketplace remove agent-slide-studio</code></pre></div></div></di
         <div class="foot-col">
           <b>Tài nguyên</b>
           <a href="https://github.com/OPC-VN/agent-slide-studio" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/OPC-VN/agent-slide-studio/blob/main/02-references/gallery/README.md" target="_blank" rel="noopener">Thư viện bố cục</a>
+          <a href="https://github.com/OPC-VN/agent-slide-studio/blob/main/skills/agent-slide-studio/02-references/gallery/README.md" target="_blank" rel="noopener">Thư viện bố cục</a>
           <a href="https://github.com/OPC-VN/agent-slide-studio/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
         </div>
       </div>

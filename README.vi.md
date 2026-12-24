@@ -9,7 +9,7 @@ status: active
 
 **[Tiếng Việt](README.vi.md) · [English](README.md)**
 
-Knowledge package để lập cấu trúc deck, chọn bố cục và tạo ảnh slide 16:9 bằng ImageGen native của host. `SKILL.md` ở gốc là entrypoint hiện hành duy nhất.
+Knowledge package để lập cấu trúc deck, chọn bố cục và tạo ảnh slide 16:9 bằng ImageGen native của host. `skills/agent-slide-studio/SKILL.md` là entrypoint hiện hành duy nhất.
 
 ## Bắt đầu trong hệ OpcOS
 
@@ -20,11 +20,11 @@ Knowledge package để lập cấu trúc deck, chọn bố cục và tạo ản
 
 ## Dùng bộ hiện hành
 
-1. Bắt đầu tại [SKILL.md](SKILL.md) và đi đúng đường đọc bắt buộc.
+1. Bắt đầu tại [SKILL.md](skills/agent-slide-studio/SKILL.md) và đi đúng đường đọc bắt buộc.
 2. Map toàn bộ deck trước khi sinh ảnh; mỗi slide phải có ID, nguồn, exact visible text, topology và mã L/I.
-3. Chọn bố cục trong [reference index](02-references/INDEX.md), rồi mở đặc tả, preview và ảnh mẫu thật được dẫn tới.
+3. Chọn bố cục trong [reference index](skills/agent-slide-studio/02-references/INDEX.md), rồi mở đặc tả, preview và ảnh mẫu thật được dẫn tới.
 4. Khóa brand, font appearance, style và nội dung. Nếu còn thiếu, hỏi người dùng một lượt gọn trừ khi họ đã cho phép tự chọn.
-5. Dùng prompt bảy phần và integration trong [plugin](plugin/README.md): [Codex](plugin/codex.md), [Claude](plugin/claude.md) hoặc [Antigravity](plugin/antigravity.md).
+5. Dùng prompt bảy phần và integration trong [plugin](skills/agent-slide-studio/plugin/README.md): [Codex](skills/agent-slide-studio/plugin/codex.md), [Claude](skills/agent-slide-studio/plugin/claude.md) hoặc [Antigravity](skills/agent-slide-studio/plugin/antigravity.md).
 6. Mở ảnh thật ở kích thước đầy đủ, sửa lỗi bằng ImageGen edit/regenerate và QA lại toàn ảnh trước khi bàn giao.
 
 Image generation chỉ dùng capability native mà host hiện tại thực sự cung cấp. Thiếu capability thì trả `CAPABILITY_UNAVAILABLE` và bàn giao prompt/content lock; không chuyển sang Python, HTML, SVG, browser screenshot hoặc renderer khác.
@@ -32,24 +32,25 @@ Image generation chỉ dùng capability native mà host hiện tại thực sự
 ## Cấu trúc hiện hành
 
 ```text
-SKILL.md                    entrypoint/router duy nhất
-01-design/                  nguyên tắc và hệ thiết kế
-02-references/INDEX.md      chỉ mục L01-L48, I01-I12, preview và ảnh mẫu
-03-workflow/                bốn bước từ đọc nguồn đến QA/handoff
-04-templates/               deck plan, slide prompt, review/handoff
-plugin/                     tích hợp Codex, Claude và Antigravity
-scripts/                    công cụ hỗ trợ tùy chọn
+skills/agent-slide-studio/
+  SKILL.md                entrypoint/router duy nhất
+  01-design/                nguyên tắc và hệ thiết kế
+  02-references/INDEX.md    chỉ mục L01-L48, I01-I12, preview và ảnh mẫu
+  03-workflow/              bốn bước từ đọc nguồn đến QA/handoff
+  04-templates/             deck plan, slide prompt, review/handoff
+  plugin/                   tích hợp Codex, Claude và Antigravity
+  scripts/                  công cụ hỗ trợ tùy chọn
 ```
 
-Nội dung lịch sử dưới `02-references/sources/` chỉ để đối chiếu, không thuộc đường đọc active.
+Nội dung lịch sử dưới `skills/agent-slide-studio/02-references/sources/` và `02-references/sources/superseded-v2/` chỉ để đối chiếu, không thuộc đường đọc active.
 
 ## `v1/` là snapshot bất biến
 
-`v1/` giữ bản cũ để truy nguyên. Không sửa, di chuyển, cài hoặc dùng `v1/` như entrypoint. Root hiện tại luôn thắng khi nội dung lịch sử khác với workflow hiện hành.
+`v1/` giữ bản cũ để truy nguyên. Không sửa, di chuyển, cài hoặc dùng `v1/` như entrypoint. Skill hiện hành trong `skills/` luôn thắng khi nội dung lịch sử khác với workflow hiện hành.
 
 ## Python chỉ là công cụ hỗ trợ
 
-Không cần Python để đọc skill hoặc tạo ảnh qua host. Các script chỉ phục vụ kiểm link/hash/package, validate, cài đặt tùy chọn và bảo trì gallery khi được gọi rõ. Chúng không phải backend tạo slide và không được dùng làm fallback renderer. Xem [scripts/README.md](scripts/README.md) và [INSTALL.md](INSTALL.md) khi cần các thao tác hỗ trợ này.
+Không cần Python để đọc skill hoặc tạo ảnh qua host. Các script chỉ phục vụ kiểm link/hash/package, validate, cài đặt tùy chọn và bảo trì gallery khi được gọi rõ. Chúng không phải backend tạo slide và không được dùng làm fallback renderer. Xem [skills/agent-slide-studio/scripts/README.md](skills/agent-slide-studio/scripts/README.md) và [INSTALL.md](INSTALL.md) khi cần các thao tác hỗ trợ này.
 
 ## Giới hạn trung thực
 

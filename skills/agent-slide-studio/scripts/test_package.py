@@ -210,8 +210,7 @@ with tempfile.TemporaryDirectory(prefix="agent-slide-studio-test-") as temporary
             for relative in station_files
         )
         and {path.name for path in antigravity.iterdir() if path.is_file()} == {
-            "CHANGELOG.md", "INSTALL.md", "LICENSE", "NOTICE.md", "README.md",
-            "README.vi.md", "SKILL.md", "manifest.json", "workspace.station.json",
+            "LICENSE", "NOTICE.md", "SKILL.md", "manifest.json", "workspace.station.json",
         }
         and {path.name for path in (antigravity / "scripts").iterdir() if path.is_file()} == {
             "README.md", "build_manifest.py", "install.py", "requirements-check.txt",
@@ -368,7 +367,7 @@ with tempfile.TemporaryDirectory(prefix="agent-slide-studio-test-") as temporary
     )
     skill.write_bytes(original)
 
-    readme = fixture / "README.md"
+    readme = fixture / "plugin/README.md"
     original = readme.read_bytes()
     readme.write_bytes(original + b"\n[bad](no_such_file.md)\n")
     code, result = run_validator(fixture)

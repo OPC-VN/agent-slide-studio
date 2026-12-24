@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import cairosvg
 sys.dont_write_bytecode=True
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'skills/agent-slide-studio'
 N='#0A192F';B='#2563EB';T='#0F766E';G='#15803D';O='#C2410C';V='#7C3AED';GRAY='#475569';LINE='#CBD5E1';BG='#F8FAFC'
 FONT=next((p for p in [os.getenv('AIA_FONT',''),'/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf','C:/Windows/Fonts/arial.ttf'] if p and Path(p).exists()),None)
 if not FONT: raise SystemExit('Đặt AIA_FONT tới font hỗ trợ tiếng Việt để dựng ảnh. Không phân phối font trong gói.')
@@ -342,7 +342,7 @@ def main():
   if args.reuse_existing and (root/r['preview_png']).is_file() and int(r['id'][1:])<=36:continue
   if int(r['id'][1:])<=36:
    if legacy is None:
-    spec=importlib.util.spec_from_file_location('aia_legacy_renderer',root/'scripts/render_previews.py');legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
+    spec=importlib.util.spec_from_file_location('aia_legacy_renderer',Path(__file__).with_name('render_previews.py'));legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
    svg=legacy.draw_layout(r)
   else:svg=structural(r)
   save_svg(root,r,svg,'layouts')

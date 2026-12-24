@@ -196,11 +196,11 @@ def draw_layout(r: dict) -> str:
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('root',nargs='?',default=str(Path(__file__).resolve().parents[1]));args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('root',nargs='?',default=str(Path(__file__).resolve().parents[1]/'skills/agent-slide-studio'));args=parser.parse_args()
     root=Path(args.root).resolve();registry=json.loads((root/'archetypes/registry.json').read_text(encoding='utf-8'))
     if (root/'infographics/registry.json').exists():
         import subprocess, sys
-        subprocess.run([sys.executable, str(root/'scripts/render_classified.py'), str(root)], check=True)
+        subprocess.run([sys.executable, str(Path(__file__).with_name('render_classified.py')), str(root)], check=True)
         return
     try:
         import cairosvg
