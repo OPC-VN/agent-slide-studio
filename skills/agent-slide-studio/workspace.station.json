@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "repo_key": "agent-slide-studio",
+  "station_env": "WS_AGENT_SLIDE_STUDIO",
+  "area_id": "slide_workspace",
+  "station_kind": "studio",
+  "slots": {
+    "decks": "decks",
+    "style_references": "style-references",
+    "templates": "templates",
+    "exports": "exports",
+    "state": ".station"
+  },
+  "standalone_scaffold": [
+    "decks",
+    "style-references/chatgpt-library",
+    "templates",
+    "exports",
+    ".station"
+  ]
+}

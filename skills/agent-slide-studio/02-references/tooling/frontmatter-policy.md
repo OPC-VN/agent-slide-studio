@@ -8,7 +8,7 @@ status: active
 # Frontmatter cho tài liệu active
 
 Mọi Markdown thuộc payload active phải bắt đầu bằng YAML frontmatter UTF-8 không BOM.
-Nguồn bất biến trong `v1/`, `originals/`, `legacy/` và `superseded-v2/` giữ nguyên byte và không áp schema mới.
+Nguồn bất biến trong `originals/`, `legacy/` của gói, cùng `v1/` và `02-references/sources/superseded-v2/` ở gốc repo, giữ nguyên byte và không áp schema mới.
 
 ## Schema
 

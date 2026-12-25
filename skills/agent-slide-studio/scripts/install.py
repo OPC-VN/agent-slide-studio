@@ -58,6 +58,20 @@ def ensure_scoped_destination(base: Path, destination: Path) -> None:
         raise ValueError(f"Đích thoát scope qua link/reparse point: {destination}")
 
 
+def source_repository(source: Path) -> Path | None:
+    """Repo tải về đang chứa gói này; None với gói cài độc lập."""
+    repo = source.parent.parent
+    if repo / "skills" / NAME != source:
+        return None
+    try:
+        plugin = json.loads(
+            (repo / ".claude-plugin/plugin.json").read_text(encoding="utf-8")
+        )
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return repo if isinstance(plugin, dict) and plugin.get("name") == NAME else None
+
+
 def make_plan(source: Path, host: str, scope: str, base: Path):
     hosts = ["codex", "claude", "antigravity"] if host == "all" else [host]
     plan: list[tuple[Path, Path]] = []
@@ -236,11 +250,14 @@ def main(argv: list[str] | None = None) -> int:
         if base.exists() and not base.is_dir():
             raise ValueError("Đích gốc không phải thư mục.")
         plan = make_plan(source, args.host, args.scope, base)
+        repository = source_repository(source)
         for _, destination in plan:
             ensure_scoped_destination(base, destination)
             resolved = destination.resolve()
             if inside(resolved, source) or inside(source, resolved):
                 raise ValueError(f"Đích chồng lấn nguồn: {destination}")
+            if repository is not None and inside(resolved, repository):
+                raise ValueError(f"Đích nằm trong repo nguồn: {destination}")
             if destination.exists():
                 if not destination.is_dir():
                     raise ValueError(f"Đích skill không là thư mục: {destination}")

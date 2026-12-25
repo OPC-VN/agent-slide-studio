@@ -15,4 +15,4 @@ Không phân phối lại font, tài nguyên trả phí hoặc template Microsof
 Preview được dựng mới từ đặc tả của gói. Ảnh tham chiếu được lấy từ cuộc trò chuyện,
 không dùng chữ trong ảnh làm bằng chứng về tính năng phần mềm.
 
-Ghi công ý: [02-references/lecture-slide-extensions.md](02-references/lecture-slide-extensions.md) mượn một số ý thiết kế slide bài giảng từ THU-MAIC/OpenMAIC (commit `d710d7219`, giấy phép MIT, bản quyền THU-MAIC 2026). Các ý được viết lại bằng lời của xưởng, không chép nguyên văn, không lấy số điểm ảnh hay khung toạ độ.
+Ghi công ý: [02-references/lecture-slide-extensions.md](skills/agent-slide-studio/02-references/lecture-slide-extensions.md) mượn một số ý thiết kế slide bài giảng từ THU-MAIC/OpenMAIC (commit `d710d7219`, giấy phép MIT, bản quyền THU-MAIC 2026). Các ý được viết lại bằng lời của xưởng, không chép nguyên văn, không lấy số điểm ảnh hay khung toạ độ.

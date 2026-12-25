@@ -12,7 +12,7 @@ description: >-
 
 ## Dữ liệu trạm
 
-- Lấy đường dẫn tuyệt đối bằng `python "<SKILL_ROOT>/scripts/station_resolve.py" slot <tên_slot>`. Thêm `--ensure` khi cần tạo thư mục để ghi. Cùng lệnh này dùng bản đồ OpcOS khi tích hợp và trạm cục bộ khi chạy từ checkout riêng.
+- Lấy đường dẫn tuyệt đối bằng `python "<SKILL_ROOT>/scripts/station_resolve.py" slot <tên_slot>`. Thêm `--ensure` khi cần tạo thư mục để ghi. Cùng lệnh này dùng bản đồ OpcOS khi tích hợp và trạm cục bộ khi chạy từ checkout riêng. Chạy từ repo tải về (không có OpcOS) thì gọi bản `scripts/station_resolve.py` ở gốc repo, không gọi bản trong thư mục skill.
 - Dùng slot `decks` cho project, `templates` cho mẫu cá nhân, `exports` cho sản phẩm bàn giao và `state` cho trạng thái cấp trạm. Với ảnh mẫu cá nhân, phân giải slot `style_references` rồi mở `chatgpt-library/` bên trong kết quả. Giữ nguồn tham chiếu của skill ở các đường dẫn tương đối bên dưới.
 - Nếu đã có ảnh mẫu ở `~/.presentation/style-references/`, chép chúng sang thư mục trả về từ `python scripts/station_resolve.py slot style_references` chạy ở gốc repo, giữ nguyên cấu trúc thư mục con như `chatgpt-library/`.
 - Nếu bộ phân giải báo `WS_STATION_UNSET` ở bản sao cài riêng, đặt `WS_AGENT_SLIDE_STUDIO` thành đường dẫn tuyệt đối tới trạm rồi chạy lại lệnh.
